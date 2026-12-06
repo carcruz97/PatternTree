@@ -1,0 +1,731 @@
+{
+  "omitDirectories": [
+    "node_modules",
+    "venv",
+    ".venv",
+    "env",
+    "__pycache__",
+    ".git",
+    ".npm",
+    ".pnpm-store",
+    "site-packages",
+    "dist",
+    "build",
+    ".next",
+    "coverage"
+  ],
+  "scoring": {
+    "cap": 20,
+    "target": "[\"'\\x60]([^\"'\\x60\\s]*\\.[A-Za-z0-9]{2,5})(?:[?#][^\"'\\x60\\s]*)?[\"'\\x60]",
+    "typeByExtension": {
+      "csv": "csv",
+      "docx": "docx",
+      "htm": "html",
+      "html": "html",
+      "jpeg": "jpg",
+      "jpg": "jpg",
+      "pdf": "pdf",
+      "png": "png",
+      "tif": "tiff",
+      "tiff": "tiff",
+      "txt": "txt",
+      "webp": "webp",
+      "xls": "xlsx",
+      "xlsx": "xlsx"
+    },
+    "kinds": [
+      {
+        "name": "colab",
+        "extensions": [
+          ".ipynb"
+        ],
+        "contains": [
+          "\"colab\":",
+          "google.colab"
+        ],
+        "factor": 1
+      },
+      {
+        "name": "notebook",
+        "extensions": [
+          ".ipynb"
+        ],
+        "factor": 0
+      },
+      {
+        "name": "script",
+        "extensions": [
+          ".py",
+          ".js",
+          ".jsx",
+          ".mjs",
+          ".cjs",
+          ".ts",
+          ".tsx",
+          ".mts",
+          ".cts"
+        ],
+        "factor": -1
+      }
+    ],
+    "labels": [
+      {
+        "name": "heavily hardcoded",
+        "max": -20
+      },
+      {
+        "name": "moderately hardcoded",
+        "max": -8
+      },
+      {
+        "name": "lightly hardcoded",
+        "max": -1
+      },
+      {
+        "name": "no hardcoded data"
+      }
+    ]
+  },
+  "extractors": [
+    {
+      "name": "py-read-csv",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bread_csv\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "csv",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-read-excel",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bread_excel\\s*\\(|\\bload_workbook\\s*\\(|\\bopen_workbook\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "xlsx",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-read-html",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bread_html\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "html",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-read-table",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bread_table\\s*\\(|\\b(?:np|numpy)\\.(?:loadtxt|genfromtxt)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "txt",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-csv-module",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bcsv\\.(?:reader|DictReader)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "csv",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-open-read",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "points": 3,
+      "byKind": true,
+      "dataType": "txt",
+      "tags": [
+        "reads"
+      ],
+      "engine": "treesitter",
+      "query": "((call function: (identifier) @name) @call (#eq? @name \"open\"))",
+      "check": "open-reads"
+    },
+    {
+      "name": "py-path-read",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\.read_(?:text|bytes)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "txt",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-tiff",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\btifffile\\.(?:imread|TiffFile)\\s*\\(|\\brasterio\\.open\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "tiff",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-image-read",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bimread\\s*\\(|\\bImage\\.open\\s*\\(|\\bload_img\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "image",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-pdf",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bPdf(?:File)?Reader\\s*\\(|\\b(?:fitz|pdfplumber)\\.open\\s*\\(|\\bconvert_from_path\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "pdf",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-docx",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bdocx\\.Document\\s*\\(|\\bdocx2txt\\.process\\s*\\(|\\bmammoth\\.convert_to_\\w+\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "docx",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-html-parse",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bBeautifulSoup\\s*\\(|\\blxml\\.html\\.(?:parse|fromstring)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "html",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "py-colab-files",
+      "category": "local",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bfiles\\.upload\\s*\\(|\\bdrive\\.mount\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "file",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "js-fs-read",
+      "category": "local",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\b(?:readFile|readFileSync|createReadStream)\\s*\\(|\\bDeno\\.readTextFile\\s*\\(|\\bDeno\\.readFile\\s*\\(|\\bBun\\.file\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "txt",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "js-csv",
+      "category": "local",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\bPapa\\.parse\\s*\\(|\\bd3\\.csv(?:Parse)?\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "csv",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "js-xlsx",
+      "category": "local",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\bXLSX\\.(?:readFile|read)\\s*\\(|\\.xlsx\\.(?:readFile|load)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "xlsx",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "js-docx",
+      "category": "local",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\bmammoth\\.(?:extractRawText|convertToHtml|convertToMarkdown)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "docx",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "js-pdf",
+      "category": "local",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\bpdfParse\\s*\\(|\\bpdfjsLib\\.getDocument\\s*\\(|\\bPDFDocument\\.load\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "pdf",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "js-image",
+      "category": "local",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\bsharp\\s*\\(|\\bJimp\\.read\\s*\\(|\\bloadImage\\s*\\(|\\bcreateImageBitmap\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "image",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "js-html",
+      "category": "local",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\bcheerio\\.load\\s*\\(|\\bJSDOM\\.(?:fromFile|fromURL)\\s*\\(|\\bnew\\s+JSDOM\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "html",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "js-data-import",
+      "category": "local",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "(?i)(?:\\bimport\\b[^;\\n]*\\bfrom\\s*|\\brequire\\s*\\()\\s*[\"'\\x60][^\"'\\x60]+\\.(?:csv|xlsx|xls|pdf|txt|tiff?|docx|html?|png|jpe?g|webp)[\"'\\x60]",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "file",
+      "tags": [
+        "reads"
+      ]
+    },
+    {
+      "name": "url-data-literal",
+      "category": "url",
+      "extensions": [
+        ".py",
+        ".ipynb",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "auto",
+      "pattern": "(?i)[\"'\\x60]https?://[^\"'\\x60\\s]+\\.(?:csv|xlsx|xls|pdf|txt|tiff?|docx|html?|png|jpe?g|webp)(?:[?#][^\"'\\x60\\s]*)?[\"'\\x60]",
+      "group": 0,
+      "points": 4,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "url-in-loader",
+      "category": "url",
+      "extensions": [
+        ".py",
+        ".ipynb",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "auto",
+      "pattern": "(?i)\\b(?:read_\\w+|open|imread|urlopen|urlretrieve|load\\w*|get|post|fetch|request|goto|download\\w*|from_?url)\\s*\\(\\s*[rf]{0,2}[\"'\\x60]https?://",
+      "group": 0,
+      "points": 4,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "py-url-download",
+      "category": "url",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\burl(?:open|retrieve)\\s*\\(|\\bwget\\.download\\s*\\(|\\bgdown\\.download\\s*\\(|^\\s*!\\s*(?:wget|curl|gdown)\\b",
+      "group": 0,
+      "points": 4,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "py-requests",
+      "category": "client",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\b(?:requests|httpx)\\.(?:get|post|put|delete|patch|head|request|stream|Session|Client|AsyncClient)\\b",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "py-http-other",
+      "category": "client",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\baiohttp\\.ClientSession\\s*\\(|\\burllib3\\.(?:PoolManager|request)\\b",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "py-apify",
+      "category": "client",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bApifyClient(?:Async)?\\s*\\(|\\.(?:list_items|iterate_items|download_items|get_record)\\s*\\(|\\.(?:dataset|key_value_store)\\s*\\(|\\.actor\\s*\\([^)]*\\)\\s*\\.(?:call|start)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "js-fetch",
+      "category": "client",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "(?:^|[^\\w.])fetch\\s*\\(|\\b(?:globalThis|window)\\.fetch\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "js-http-client",
+      "category": "client",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\baxios(?:\\.\\w+)?\\s*\\(|\\bgot\\.(?:get|post|put|stream)\\s*\\(|\\bhttps?\\.(?:get|request)\\s*\\(|\\bundici\\.(?:request|fetch)\\s*\\(|\\bky\\.(?:get|post)\\s*\\(|\\bsuperagent\\.(?:get|post)\\s*\\(|\\bnew\\s+XMLHttpRequest\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "js-apify",
+      "category": "client",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\bnew\\s+ApifyClient\\s*\\(|\\.listItems\\s*\\(|\\.(?:dataset|keyValueStore)\\s*\\(|\\.actor\\s*\\([^)]*\\)\\s*\\.(?:call|start)\\s*\\(|\\bDataset\\.(?:open|getData)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "api"
+    },
+    {
+      "name": "py-sql-call",
+      "category": "sql",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bread_sql(?:_query|_table)?\\s*\\(|\\bcreate_engine\\s*\\(|\\b(?:sqlite3|psycopg2?|pymysql|pyodbc|duckdb)\\.(?:connect|sql|query)\\s*\\(|\\bmysql\\.connector\\.connect\\s*\\(|\\bspark\\.sql\\s*\\(|\\.execute(?:many)?\\s*\\(|\\bbigquery\\.Client\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "sql",
+      "fixedType": true
+    },
+    {
+      "name": "py-sql-magic",
+      "category": "sql",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "^\\s*%{1,2}(?:sql|bigquery)\\b",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "sql",
+      "fixedType": true
+    },
+    {
+      "name": "js-sql-call",
+      "category": "sql",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\b(?:pool|client|db|conn|connection)\\.(?:query|execute)\\s*\\(|\\bknex\\s*[.(]|\\.\\$queryRaw(?:Unsafe)?\\b|\\bsql\\s*\\x60|\\bnew\\s+(?:Pool|Database)\\s*\\(|\\b(?:mysql2?|pg|sqlite3)\\.(?:createConnection|createPool|connect)\\s*\\(",
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "sql",
+      "fixedType": true
+    },
+    {
+      "name": "sql-literal",
+      "category": "sql",
+      "extensions": [
+        ".py",
+        ".ipynb",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "auto",
+      "pattern": "(?i)[\"'\\x60]\\s*(?:select\\s+(?:distinct\\s+)?(?:\\*|[\\w.\"()*\\[\\]]+(?:\\s+as\\s+\\w+)?(?:\\s*,\\s*[\\w.\"()*\\[\\]]+(?:\\s+as\\s+\\w+)?)*)\\s+from\\s+[\\w.\"\\[\\]]+|insert\\s+into\\s+\\S+|update\\s+\\S+\\s+set\\s|delete\\s+from\\s+\\S+|with\\s+\\w+\\s+as\\s*\\()",
+      "multiline": true,
+      "group": 0,
+      "points": 3,
+      "byKind": true,
+      "dataType": "sql",
+      "fixedType": true
+    }
+  ]
+}

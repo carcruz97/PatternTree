@@ -1,0 +1,491 @@
+{
+  "criteria": {
+    "network": {
+      "importPatterns": {
+        "python": "^(?:requests|httpx|httpx2|aiohttp|urllib3|urllib|http\\.client|httplib2|pycurl|websockets?)(?:\\.|$)",
+        "js": "^(?:axios|got|node-fetch|undici|superagent|ky|needle|request|https?|node:https?)$"
+      },
+      "sdk": {
+        "python": "^apify(?:\\.|$)",
+        "js": "^apify$"
+      },
+      "dataSources": {
+        "python": "^(?:googlemaps|google\\.maps|geopy|geocoder|googleapiclient|gspread|tweepy|praw|yfinance|pandas_datareader|pytrends|serpapi|google_search_results|newsapi|wikipedia|spotipy|ccxt|alpha_vantage|fredapi|osmnx|overpy|selenium|scrapy|playwright|pyppeteer|mechanicalsoup)(?:\\.|$)",
+        "js": "^(?:@googlemaps/.+|googleapis|node-geocoder|puppeteer|puppeteer-core|playwright|twitter-api-v2|cheerio-httpcli)$"
+      },
+      "client": {
+        "python": "^apify_client(?:\\.|$)",
+        "js": "^apify-client$"
+      },
+      "verbs": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "request",
+        "send",
+        "stream",
+        "fetch",
+        "call",
+        "urlopen"
+      ],
+      "callPatterns": {
+        "python": "(?:^|\\.)(?:urlopen|urlretrieve)$",
+        "js": "^(?:fetch|XMLHttpRequest)$"
+      }
+    },
+    "mlImports": {
+      "python": "^(?:sklearn|scikit_learn|torch|torchvision|tensorflow|keras|xgboost|lightgbm|catboost|transformers|jax|flax|statsmodels|scipy|numpy|pandas)(?:\\.|$)",
+      "js": "^(?:@tensorflow/.+|tensorflow|brain\\.js|ml5|onnxruntime-\\w+|mathjs|ml-\\w+)$"
+    },
+    "training": [
+      {
+        "name": "fit-preprocessing",
+        "strength": "weak",
+        "pattern": "(?i)(?:scaler|encoder|vectori[sz]er|imputer|pca|normalizer|binarizer|transformer|tfidf|selector|tokenizer|svd|preprocess\\w*)\\w*(?:\\(\\))?\\.(?:fit|fit_transform|partial_fit)$",
+        "note": "fit of a preprocessor, not of the model"
+      },
+      {
+        "name": "fit-transform",
+        "strength": "weak",
+        "pattern": "\\.(?:fit_transform|fit_resample)$",
+        "note": "fit of a transformation"
+      },
+      {
+        "name": "stats-fit",
+        "strength": "weak",
+        "pattern": "(?:^|\\.)scipy\\.stats\\.[\\w.]*\\.fit$",
+        "note": "fit of a statistical distribution (scipy), not a model"
+      },
+      {
+        "name": "model-fit",
+        "strength": "strong",
+        "pattern": "\\.(?:fit|partial_fit|fit_generator|fit_predict|train_on_batch|trainOnBatch)$",
+        "note": "model training"
+      },
+      {
+        "name": "trainer-class",
+        "strength": "strong",
+        "pattern": "(?:^|\\.)(?:Trainer|Seq2SeqTrainer|SFTTrainer|DPOTrainer|PPOTrainer|RewardTrainer|KTOTrainer|ORPOTrainer)$",
+        "note": "training class"
+      },
+      {
+        "name": "trainer-train",
+        "strength": "strong",
+        "pattern": "(?i)(?:trainer\\w*\\.train|(?:^|\\.)(?:xgboost|xgb|lightgbm|lgb|catboost)\\.(?:train|cv))$",
+        "note": "training call"
+      },
+      {
+        "name": "backprop",
+        "strength": "strong",
+        "pattern": "\\.(?:backward|zero_grad)$",
+        "note": "backpropagation"
+      },
+      {
+        "name": "optimizer-step",
+        "strength": "strong",
+        "pattern": "(?i)optim[\\w.()]*\\.(?:step|minimize)$",
+        "note": "optimizer step"
+      },
+      {
+        "name": "optimizer-ctor",
+        "strength": "strong",
+        "pattern": "(?:^|\\.)(?:optim|optimizers)\\.\\w+$|(?:^|\\.)train\\.(?:adam|sgd|rmsprop|adagrad|momentum|AdamOptimizer|GradientDescentOptimizer)$",
+        "note": "optimizer"
+      },
+      {
+        "name": "gradient-tape",
+        "strength": "strong",
+        "pattern": "(?:^|\\.)GradientTape$",
+        "note": "gradient computation"
+      },
+      {
+        "name": "hyperparameter-search",
+        "strength": "strong",
+        "pattern": "(?:^|\\.)(?:study\\.optimize|create_study)$",
+        "note": "hyperparameter search (optuna)"
+      },
+      {
+        "name": "model-compile",
+        "strength": "weak",
+        "pattern": "(?i)(?:model|net|network|classifier)\\w*\\.compile$",
+        "note": "training setup (keras)"
+      },
+      {
+        "name": "train-mode",
+        "strength": "weak",
+        "pattern": "\\.train$",
+        "noArgs": true,
+        "note": "training mode switch (torch); does not train by itself"
+      },
+      {
+        "name": "model-selection",
+        "strength": "weak",
+        "pattern": "(?:^|\\.)(?:GridSearchCV|RandomizedSearchCV|HalvingGridSearchCV|HalvingRandomSearchCV|BayesSearchCV|cross_val_score|cross_validate|train_test_split|learning_curve)$",
+        "note": "preparation or validation of a training"
+      }
+    ],
+    "artifact": {
+      "loads": [
+        {
+          "name": "pickle-load",
+          "admitted": true,
+          "pattern": "(?:^|\\.)(?:pickle|cPickle|_pickle|cloudpickle|dill)\\.loads?$"
+        },
+        {
+          "name": "pickle-unpickler",
+          "admitted": true,
+          "pattern": "(?:^|\\.)\\w*Unpickler\\(\\)\\.load$",
+          "note": "pickle.Unpickler(...).load(): the bytes come from a read of the file (see reads)"
+        },
+        {
+          "name": "joblib-load",
+          "admitted": true,
+          "pattern": "(?:^|\\.)joblib\\.load$"
+        },
+        {
+          "name": "torch-load",
+          "pattern": "(?:^|\\.)torch\\.(?:load|jit\\.load)$"
+        },
+        {
+          "name": "load-model",
+          "pattern": "(?:^|\\.)(?:load_model|load_weights)$"
+        },
+        {
+          "name": "hf-from-pretrained",
+          "pattern": "(?:^|\\.)from_pretrained$"
+        },
+        {
+          "name": "saved-model-load",
+          "pattern": "(?:^|\\.)saved_model\\.load$"
+        },
+        {
+          "name": "onnx-session",
+          "pattern": "(?:^|\\.)(?:onnxruntime|ort)\\.InferenceSession(?:\\.create)?$|(?:^|\\.)InferenceSession\\.create$"
+        },
+        {
+          "name": "pandas-read-pickle",
+          "admitted": true,
+          "pattern": "(?:^|\\.)read_pickle$"
+        },
+        {
+          "name": "tfjs-load",
+          "pattern": "(?:^|\\.)(?:loadLayersModel|loadGraphModel)$"
+        }
+      ],
+      "reads": [
+        {
+          "name": "bytes-read",
+          "pattern": "(?:^|\\.)read_bytes$",
+          "receiver": true,
+          "note": "reads the bytes of a file; counts as the path of an Unpickler load"
+        }
+      ],
+      "formats": [
+        ".pkl",
+        ".pickle",
+        ".joblib"
+      ],
+      "guard": "(?:^|\\.)(?:exists|is_file|isfile|isdir|access|existsSync|accessSync)$",
+      "saves": [
+        {
+          "name": "pickle-dump",
+          "pattern": "(?:^|\\.)(?:pickle|cPickle|_pickle|cloudpickle|dill)\\.dumps?$",
+          "argIndex": 1
+        },
+        {
+          "name": "joblib-dump",
+          "pattern": "(?:^|\\.)joblib\\.dump$",
+          "argIndex": 1
+        },
+        {
+          "name": "torch-save",
+          "pattern": "(?:^|\\.)torch\\.(?:save|jit\\.save)$",
+          "argIndex": 1
+        },
+        {
+          "name": "save-model",
+          "pattern": "(?:^|\\.)(?:save_model|save_weights|save_pretrained)$",
+          "argIndex": 0
+        },
+        {
+          "name": "model-save",
+          "pattern": "(?i)(?:model|net|clf|pipeline|estimator)\\w*\\.save$",
+          "argIndex": 0
+        }
+      ],
+      "pathKeywords": [
+        "file",
+        "filepath",
+        "file_path",
+        "path",
+        "filename",
+        "fname",
+        "model_file",
+        "model_path",
+        "f",
+        "fp",
+        "pretrained_model_name_or_path",
+        "path_or_buf",
+        "filepath_or_buffer",
+        "path_or_bytes"
+      ],
+      "pathClasses": [
+        {
+          "name": "url",
+          "pattern": "(?i)https?://|\\b(?:s3|gs|gcs|hf|abfss?)://|\\burlopen\\b|\\burlretrieve\\b|\\b(?:requests|httpx|urllib\\d?)\\.|\\bfetch\\("
+        },
+        {
+          "name": "anchored",
+          "pattern": "__file__|\\b(?:BASE_DIR|ROOT_DIR|PROJECT_ROOT|APP_DIR|MODEL_DIR|MODELS_DIR)\\b|importlib\\.resources|pkg_resources|\\bresources\\.files|\\bos\\.path\\.dirname|\\.parents?\\b|_MEIPASS|\\b__dirname\\b|import\\.meta\\.url"
+        },
+        {
+          "name": "config",
+          "pattern": "(?i)\\benviron\\b|\\bgetenv\\b|\\bprocess\\.env\\b|\\bsettings\\b|\\bconfig\\w*\\b|\\bcfg\\b|\\bargs\\.|\\bargv\\b|\\bparser\\.|\\bCONFIG\\b"
+        },
+        {
+          "name": "absolute",
+          "pattern": "[\"'`](?:/|~|[A-Za-z]:[\\\\/])"
+        },
+        {
+          "name": "hub",
+          "pattern": "^[^\"'`]*[\"'`][A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)?[\"'`][^\"'`]*$",
+          "rules": [
+            "hf-from-pretrained"
+          ]
+        },
+        {
+          "name": "relative",
+          "pattern": "[\"'`][^\"'`]*[./\\\\][^\"'`]*[\"'`]"
+        },
+        {
+          "name": "dynamic"
+        }
+      ]
+    },
+    "grade": {
+      "scale": 8,
+      "cap": {
+        "whenC1Fail": 3
+      },
+      "criteria": [
+        {
+          "id": "C1",
+          "title": "the entry point only orchestrates",
+          "from": "R4"
+        },
+        {
+          "id": "C2",
+          "title": "data through the SDK, no fixed data or intermediate files",
+          "from": "R1 and the fixed data or intermediate files of the Actor"
+        },
+        {
+          "id": "C3",
+          "title": "no nested loops",
+          "from": "functions with two loop levels or more (tests left out)"
+        },
+        {
+          "id": "C4",
+          "title": "no training inside the unit",
+          "from": "R2"
+        },
+        {
+          "id": "C5",
+          "title": "artifact present and verifiable",
+          "from": "R3.1-R3.5"
+        },
+        {
+          "id": "C6",
+          "title": "no exposed secrets",
+          "from": "URLs whose token or webhook id had to be hidden"
+        },
+        {
+          "id": "C7",
+          "title": "tests on real code",
+          "from": "test files that import a module of the project"
+        },
+        {
+          "id": "C8",
+          "title": "no over-engineering",
+          "from": "dead code, stateless one-method classes and deep inheritance"
+        }
+      ]
+    },
+    "rubric": {
+      "criteria": [
+        {
+          "id": "C1",
+          "title": "El punto de entrada solo orquesta",
+          "rule": "El archivo que arranca el Actor (main) llama al SDK y a módulos propios; la lógica de negocio vive en esos módulos.",
+          "allowed": [
+            "Un main de hasta 30 líneas de lógica propia y a lo sumo 3 funciones propias. Las líneas que solo llaman a un módulo del proyecto (x = etl.procesar(y)) y las del SDK o del log no cuentan como lógica propia.",
+            "Llamadas a funciones de módulos locales (por ejemplo src/etl.py, src/inferencia.py): son orquestación.",
+            "Lectura del input y escritura de la salida con el SDK de Apify (Actor.get_input, Actor.push_data).",
+            "Rutas de un endpoint que solo delegan en un módulo local."
+          ],
+          "forbidden": [
+            "Más de 30 líneas de lógica propia en el archivo de entrada.",
+            "Más de 3 funciones propias en el archivo de entrada.",
+            "Bucles que procesan datos, o cálculo directo con pandas o numpy, dentro del main.",
+            "Una ruta o un main con lógica que no importa ningún módulo local."
+          ]
+        },
+        {
+          "id": "C2",
+          "title": "Los datos entran por el SDK, sin datos fijos ni archivos intermedios",
+          "rule": "El input llega por el canal de la plataforma (el SDK de Apify es el endpoint del Actor) y el Actor no lleva datos escritos en el código ni guarda archivos intermedios.",
+          "allowed": [
+            "El SDK de Apify (apify) como único canal: Actor.get_input, Actor.push_data, Actor.apify_client.",
+            "Un proyecto que sea solo un endpoint propio (FastAPI o Express), sin el SDK de Apify.",
+            "ApifyClient en tests, archivos prueba*, scripts/, examples/, notebooks/ o en código fuera de la carpeta del Actor, para llamar a un Actor ya publicado.",
+            "Leer y escribir en memoria (io.BytesIO, io.StringIO, df.to_csv() sin ruta, csv.writer o json.dump sobre un buffer) y guardar el resultado con Actor.push_data o Actor.set_value.",
+            "Datos fijos, lecturas de archivos y escrituras en tests, scripts/, notebooks/ o fuera de la carpeta del Actor: no se juzgan."
+          ],
+          "forbidden": [
+            "Bibliotecas de red genéricas (requests, httpx, aiohttp, urllib) para traer datos.",
+            "Direcciones http(s) externas escritas en una llamada, incluso dentro de pd.read_csv o pd.read_html.",
+            "Bibliotecas que traen datos de un servicio de afuera (googlemaps, geopy, tweepy, yfinance, selenium, scrapy): esos datos no pasan por la validación del SDK.",
+            "Una clave de un servicio de afuera en el input (google_maps_api_key, un token): no cumple si el Actor llama a ese servicio, y es revisión manual si no se ve la llamada.",
+            "ApifyClient dentro del código del Actor: dentro del Actor se usa el SDK.",
+            "Mezclar el SDK de Apify con un endpoint propio (FastAPI, Express).",
+            "Leer un archivo local, una URL o una consulta SQL escritos en el código del Actor (revisión manual).",
+            "Guardar archivos intermedios en disco (to_csv con ruta, joblib.dump, open(..., \"w\"), write_text) dentro del Actor (revisión manual).",
+            "Revisión manual, la herramienta todavía no lo verifica: autenticación de endpoint junto al SDK, Flask o Django como segundo endpoint, despliegue en Vercel, Heroku o similares, bases externas como entrada, interfaz (Streamlit, Gradio) dentro del Actor."
+          ]
+        },
+        {
+          "id": "C3",
+          "title": "No hay bucles anidados",
+          "rule": "Ninguna función del Actor recorre datos con dos niveles de bucles o más.",
+          "allowed": [
+            "Un solo nivel de bucle por función.",
+            "Operaciones vectorizadas (pandas, numpy) y comprensiones de una sola vuelta.",
+            "Bucles anidados dentro de tests: no se cuentan."
+          ],
+          "forbidden": [
+            "Dos o más niveles de bucles anidados en una función del Actor.",
+            "Recorrer filas dentro de otro recorrido (costo O(n²) o peor)."
+          ]
+        },
+        {
+          "id": "C4",
+          "title": "No hay entrenamiento dentro del Actor",
+          "rule": "El Actor solo infiere: carga un modelo ya entrenado y predice.",
+          "allowed": [
+            "Cargar un modelo ya entrenado con joblib.load o pickle.load (pueden ser ambos), o con load_model, y predecir.",
+            "El entrenamiento en una carpeta fuera del Actor (por ejemplo entrenamiento/), que el Actor no importa.",
+            "Ajustar un modelo de juguete dentro de un test: no se cuenta.",
+            "Ajustar un preprocesador (fit_transform): señal débil, no se cuenta."
+          ],
+          "forbidden": [
+            "Llamar a fit, partial_fit o train de un modelo dentro del Actor.",
+            "Trainer, optimizadores, backward o búsqueda de hiperparámetros dentro del Actor.",
+            "Reentrenar el modelo en cada ejecución."
+          ]
+        },
+        {
+          "id": "C5",
+          "title": "El artefacto del modelo existe y se puede verificar",
+          "rule": "El modelo que carga el Actor está en una ruta anclada a su carpeta, se comprueba que exista y su origen es confiable. Si el Actor no carga ningún artefacto, el criterio no aplica.",
+          "allowed": [
+            "Una ruta anclada a la carpeta del Actor (Path(__file__).resolve().parent) escrita como un único literal que incluya el nombre del archivo, por ejemplo \"modelos/modelo_ml.pkl\".",
+            "Comprobar que el archivo exista y levantar un error explícito (FileNotFoundError) si falta, o cargar con una ruta anclada un archivo local que viaja dentro del Actor (el propio load falla si no está).",
+            "Un formato admitido (joblib o pickle: .joblib, .pkl, .pickle; también onnx, json) de origen confiable."
+          ],
+          "forbidden": [
+            "Rutas relativas sueltas, sin anclar (open(\"modelo.pkl\")).",
+            "Cargar sin comprobar que exista un archivo cuya ruta no está anclada al Actor o cuya existencia no se puede verificar.",
+            "Descargar el artefacto desde una URL por defecto.",
+            "Formatos inseguros de origen no confiable."
+          ]
+        },
+        {
+          "id": "C6",
+          "title": "No hay secretos expuestos",
+          "rule": "Ninguna URL del proyecto lleva un token o un id de webhook reales.",
+          "allowed": [
+            "Marcadores de posición visibles: $APIFY_TOKEN, {token}, <TU_TOKEN>, TU_APIFY_TOKEN.",
+            "Variables de entorno o los secretos de la plataforma."
+          ],
+          "forbidden": [
+            "Un token o un id de webhook reales escritos en una URL (?token=...).",
+            "Claves pegadas en el código, el README o un notebook."
+          ]
+        },
+        {
+          "id": "C7",
+          "title": "Los tests prueban código real",
+          "rule": "Hay tests y al menos uno importa y ejercita un módulo del proyecto.",
+          "allowed": [
+            "Tests que importan módulos del proyecto (limpieza, parseo, inferencia).",
+            "Mocks de servicios externos, siempre que el test también ejercite código propio."
+          ],
+          "forbidden": [
+            "Tests que solo usan mocks y no importan nada del proyecto (revisión manual).",
+            "Sin tests el criterio queda como no aplica y no suma calidad."
+          ]
+        },
+        {
+          "id": "C8",
+          "title": "Sin sobreingeniería",
+          "rule": "El Actor no lleva código que nadie necesita: funciones o clases que nada usa, clases que serían una función, herencia de más de dos niveles.",
+          "allowed": [
+            "Funciones y clases que el código usa.",
+            "Una clase con estado (tiene __init__) que se arma una vez y se consulta varias, como un índice.",
+            "Una clase con base de un framework o la que un modelo guardado necesita para abrirse (por ejemplo un wrapper de scikit-learn).",
+            "Funciones decoradas (rutas, fixtures) y los puntos de entrada: main, handler, pageFunction."
+          ],
+          "forbidden": [
+            "Funciones o clases sin ningún uso en el Actor (código muerto).",
+            "Una clase sin estado y con un solo método: alcanza con una función (revisión manual).",
+            "Herencia de tres generaciones o más (revisión manual).",
+            "Con 4 señales o más el criterio no se cumple: 1 señal a 3 son revisión manual (1 punto), 4 o más restan 2 puntos."
+          ]
+        }
+      ],
+      "requirements": {
+        "R1.1": "No se usa una biblioteca de red genérica",
+        "R1.2": "No hay imports de red sin usar (indicio)",
+        "R1.3": "No hay direcciones externas en una llamada",
+        "R1.4": "La entrada pasa por el canal de la plataforma (SDK o endpoint propio)",
+        "R1.5": "No hay ApifyClient junto al SDK dentro del Actor",
+        "R1.6": "El input no trae credenciales para un servicio de afuera",
+        "R2.1": "No hay llamadas de entrenamiento",
+        "R2.2": "Bibliotecas de entrenamiento y bucles anidados (revisión)",
+        "R3.1": "El artefacto existe",
+        "R3.2": "La ruta está anclada a la carpeta del Actor",
+        "R3.3": "Falla de forma explícita si el archivo falta",
+        "R3.4": "No hay URL por defecto",
+        "R3.5": "Formato admitido y origen confiable",
+        "R3.6": "Coherencia con el entrenamiento (no puntúa)",
+        "R4.1": "Poca lógica propia en el punto de entrada",
+        "R4.2": "Pocas funciones propias",
+        "R4.3": "No procesa datos",
+        "R4.4": "La lógica vive en módulos",
+        "R4.5": "No hace cálculo directo",
+        "C2.datos": "Sin datos fijos ni archivos intermedios en el Actor"
+      }
+    },
+    "entryPoint": {
+      "routeDecorator": "^@\\s*[\\w.]+\\.(?:get|post|put|delete|patch|head|options|route|websocket|api_route|websocket_route)\\s*\\(",
+      "cliDecorator": "^@\\s*[\\w.]+\\.(?:command|group)\\b|^@\\s*(?:click|typer)\\.",
+      "routeCall": "\\.(?:get|post|put|delete|patch|all)$",
+      "serverStart": "(?:^|\\.)(?:uvicorn\\.run|run_app|serve|launch|listen|createServer|run_simple)$|^(?:app|server|api|demo|flask_app)\\.run$",
+      "handlerNames": "^(?:lambda_handler|handler|handle|main|predict|run|inference|infer|predict_handler|app)$",
+      "cloudHandlerNames": "^(?:lambda_handler|handler)$",
+      "thresholds": {
+        "e5LogicLines": 30,
+        "e4LoopDepth": 1,
+        "ownFunctions": 3,
+        "mlLoopDepth": 2
+      }
+    },
+    "trainImports": {
+      "python": "^(?:sklearn|scikit_learn|torch|torchvision|tensorflow|keras|xgboost|lightgbm|catboost|transformers|jax|flax|statsmodels)(?:\\.|$)",
+      "js": "^(?:@tensorflow/.+|tensorflow|brain\\.js|ml5|ml-\\w+)$"
+    }
+  }
+}

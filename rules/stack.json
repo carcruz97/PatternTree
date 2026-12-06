@@ -1,0 +1,352 @@
+{
+  "stack": {
+    "exclusive": [
+      "own-endpoint",
+      "platform"
+    ],
+    "tools": [
+      {
+        "name": "Airflow",
+        "category": "orchestration",
+        "imports": [
+          "airflow"
+        ],
+        "files": [
+          "airflow.cfg"
+        ],
+        "text": "(?i)\\b(?:apache\\s+)?airflow\\b"
+      },
+      {
+        "name": "Prefect",
+        "category": "orchestration",
+        "imports": [
+          "prefect"
+        ],
+        "text": "(?i)\\bprefect\\b"
+      },
+      {
+        "name": "Dagster",
+        "category": "orchestration",
+        "imports": [
+          "dagster"
+        ],
+        "text": "(?i)\\bdagster\\b"
+      },
+      {
+        "name": "Luigi",
+        "category": "orchestration",
+        "imports": [
+          "luigi"
+        ],
+        "text": "(?i)\\bluigi\\b"
+      },
+      {
+        "name": "Make",
+        "category": "orchestration",
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:make\\.com|integromat\\.com)(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\b(?:make\\.com|integromat)\\b|(?-i:\\b(?:con|de|en|desde|por|vía|via|with|in|on|from|by)\\s+Make\\b|\\bMake\\s+(?:\\(|scenario|escenario|·)|\\(Make\\)|\\|\\s*Make\\s*\\|)"
+      },
+      {
+        "name": "n8n",
+        "category": "orchestration",
+        "imports": [
+          "n8n-workflow"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*n8n\\.(?:cloud|io)(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bn8n\\b"
+      },
+      {
+        "name": "Zapier",
+        "category": "orchestration",
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*zapier\\.com(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bzapier\\b"
+      },
+      {
+        "name": "Apify",
+        "category": "platform",
+        "role": "platform",
+        "imports": [
+          "apify"
+        ],
+        "files": [
+          "apify.json",
+          "actor.json"
+        ],
+        "text": "(?i)\\bapify\\s+(?:run|push|login|create|init)\\b",
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*apify\\.com(?::\\d+)?(?:[/?#]|$)"
+      },
+      {
+        "name": "Apify client",
+        "category": "platform",
+        "imports": [
+          "apify_client",
+          "apify-client"
+        ]
+      },
+      {
+        "name": "Streamlit",
+        "category": "interface",
+        "imports": [
+          "streamlit"
+        ],
+        "text": "(?i)\\bstreamlit\\b"
+      },
+      {
+        "name": "Gradio",
+        "category": "interface",
+        "imports": [
+          "gradio"
+        ],
+        "text": "(?i)\\bgradio\\b"
+      },
+      {
+        "name": "Dash",
+        "category": "interface",
+        "imports": [
+          "dash"
+        ],
+        "text": "(?i)\\bplotly\\s+dash\\b"
+      },
+      {
+        "name": "AppSheet",
+        "category": "low-code",
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*appsheet\\.com(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bapp\\s?sheet\\b"
+      },
+      {
+        "name": "FastAPI",
+        "category": "api",
+        "role": "own-endpoint",
+        "imports": [
+          "fastapi"
+        ]
+      },
+      {
+        "name": "Flask",
+        "category": "api",
+        "imports": [
+          "flask"
+        ],
+        "text": "(?i)\\bflask\\b"
+      },
+      {
+        "name": "Django",
+        "category": "api",
+        "imports": [
+          "django"
+        ],
+        "text": "(?i)\\bdjango\\b"
+      },
+      {
+        "name": "Express",
+        "category": "api",
+        "role": "own-endpoint",
+        "imports": [
+          "express"
+        ]
+      },
+      {
+        "name": "Looker Studio",
+        "category": "dashboard",
+        "urls": "(?i)^https?://(?:lookerstudio|datastudio)\\.google\\.com(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\b(?:looker\\s*studio|data\\s*studio)\\b"
+      },
+      {
+        "name": "Power BI",
+        "category": "dashboard",
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*powerbi\\.com(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bpower\\s?bi\\b"
+      },
+      {
+        "name": "Tableau",
+        "category": "dashboard",
+        "imports": [
+          "tableauserverclient"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*tableau\\.com(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\btableau\\b"
+      },
+      {
+        "name": "Vercel",
+        "category": "deployment",
+        "files": [
+          "vercel.json"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:vercel\\.app|vercel\\.com)(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bvercel\\b"
+      },
+      {
+        "name": "Netlify",
+        "category": "deployment",
+        "files": [
+          "netlify.toml"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:netlify\\.app|netlify\\.com)(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bnetlify\\b"
+      },
+      {
+        "name": "Heroku",
+        "category": "deployment",
+        "files": [
+          "Procfile"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*herokuapp\\.com(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bheroku\\b"
+      },
+      {
+        "name": "Render",
+        "category": "deployment",
+        "files": [
+          "render.yaml"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*onrender\\.com(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\brender\\.com\\b"
+      },
+      {
+        "name": "Docker",
+        "category": "deployment",
+        "files": [
+          "Dockerfile",
+          "docker-compose.yml",
+          "docker-compose.yaml",
+          "compose.yaml"
+        ],
+        "text": "(?i)\\bdocker\\s+(?:run|build|compose)\\b"
+      },
+      {
+        "name": "Airtable",
+        "category": "data layer",
+        "imports": [
+          "pyairtable",
+          "airtable"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*airtable\\.com(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bairtable\\b"
+      },
+      {
+        "name": "Google Sheets",
+        "category": "data layer",
+        "imports": [
+          "gspread",
+          "google-spreadsheet"
+        ],
+        "urls": "(?i)^https?://docs\\.google\\.com/spreadsheets(?:[/?#]|$)",
+        "text": "(?i)\\b(?:google\\s+sheets?|gspread)\\b"
+      },
+      {
+        "name": "Notion",
+        "category": "data layer",
+        "imports": [
+          "notion_client",
+          "@notionhq"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:notion\\.so|notion\\.site|notion\\.com)(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\b(?:notion\\.so|notion\\s+(?:api|database|integration))\\b"
+      },
+      {
+        "name": "Supabase",
+        "category": "data layer",
+        "imports": [
+          "supabase",
+          "@supabase"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*supabase\\.(?:co|com)(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bsupabase\\b"
+      },
+      {
+        "name": "Firebase",
+        "category": "data layer",
+        "imports": [
+          "firebase_admin",
+          "firebase",
+          "firebase-admin"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:firebaseio\\.com|firebaseapp\\.com)(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bfirebase\\b"
+      },
+      {
+        "name": "SQLAlchemy",
+        "category": "data layer",
+        "imports": [
+          "sqlalchemy"
+        ],
+        "text": "(?i)\\bsqlalchemy\\b"
+      },
+      {
+        "name": "MongoDB",
+        "category": "data layer",
+        "imports": [
+          "pymongo",
+          "mongodb",
+          "mongoose"
+        ],
+        "text": "(?i)\\bmongo(?:db)?\\b"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "data layer",
+        "imports": [
+          "psycopg2",
+          "psycopg",
+          "pg"
+        ],
+        "text": "(?i)\\bpostgres(?:ql)?\\b"
+      },
+      {
+        "name": "SQLite",
+        "category": "data layer",
+        "imports": [
+          "sqlite3",
+          "better-sqlite3"
+        ],
+        "text": "(?i)\\bsqlite3?\\b"
+      },
+      {
+        "name": "OpenAI",
+        "category": "ai service",
+        "imports": [
+          "openai"
+        ],
+        "text": "(?i)\\bopenai\\b"
+      },
+      {
+        "name": "Anthropic",
+        "category": "ai service",
+        "imports": [
+          "anthropic",
+          "@anthropic-ai"
+        ],
+        "text": "(?i)\\b(?:anthropic|claude\\s+api)\\b"
+      },
+      {
+        "name": "Google Gemini",
+        "category": "ai service",
+        "imports": [
+          "google.generativeai",
+          "google.genai",
+          "@google/generative-ai"
+        ],
+        "text": "(?i)\\b(?:google\\s+gemini|gemini\\s+api)\\b"
+      },
+      {
+        "name": "Hugging Face",
+        "category": "ai service",
+        "imports": [
+          "huggingface_hub",
+          "transformers"
+        ],
+        "urls": "(?i)^https?://(?:[a-z0-9-]+\\.)*huggingface\\.co(?::\\d+)?(?:[/?#]|$)",
+        "text": "(?i)\\bhugging\\s?face\\b"
+      },
+      {
+        "name": "LangChain",
+        "category": "ai service",
+        "imports": [
+          "langchain",
+          "@langchain"
+        ],
+        "text": "(?i)\\blangchain\\b"
+      }
+    ]
+  }
+}

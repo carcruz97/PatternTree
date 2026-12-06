@@ -1,0 +1,172 @@
+{
+  "handoff": {
+    "bonus": 3
+  },
+  "extractors": [
+    {
+      "name": "py-to-csv",
+      "category": "write",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "points": 4,
+      "sign": -1,
+      "dataType": "csv",
+      "tags": [
+        "writes"
+      ],
+      "engine": "treesitter",
+      "query": "((call function: (attribute attribute: (identifier) @name)) @call (#match? @name \"^(?:to_csv)$\"))",
+      "check": "has-args"
+    },
+    {
+      "name": "py-to-excel",
+      "category": "write",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "points": 4,
+      "sign": -1,
+      "dataType": "xlsx",
+      "tags": [
+        "writes"
+      ],
+      "engine": "treesitter",
+      "query": "((call function: (attribute attribute: (identifier) @name)) @call (#match? @name \"^(?:to_excel)$\"))",
+      "check": "has-args"
+    },
+    {
+      "name": "py-to-html",
+      "category": "write",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "points": 4,
+      "sign": -1,
+      "dataType": "html",
+      "tags": [
+        "writes"
+      ],
+      "engine": "treesitter",
+      "query": "((call function: (attribute attribute: (identifier) @name)) @call (#match? @name \"^(?:to_html)$\"))",
+      "check": "has-args"
+    },
+    {
+      "name": "py-to-other",
+      "category": "write",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "points": 4,
+      "sign": -1,
+      "dataType": "file",
+      "tags": [
+        "writes"
+      ],
+      "engine": "treesitter",
+      "query": "((call function: (attribute attribute: (identifier) @name)) @call (#match? @name \"^(?:to_(?:pickle|parquet|json|feather|hdf|stata|markdown|latex))$\"))",
+      "check": "has-args"
+    },
+    {
+      "name": "py-open-write",
+      "category": "write",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "points": 4,
+      "sign": -1,
+      "dataType": "file",
+      "tags": [
+        "writes"
+      ],
+      "engine": "treesitter",
+      "query": "((call function: (identifier) @name) @call (#eq? @name \"open\"))",
+      "check": "open-writes"
+    },
+    {
+      "name": "py-save",
+      "category": "write",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "comments": "python",
+      "pattern": "\\bpickle\\.dump\\s*\\(|\\bjoblib\\.dump\\s*\\(|\\b(?:np|numpy)\\.(?:save|savez|savez_compressed|savetxt)\\s*\\(|\\bcv2\\.imwrite\\s*\\(|\\bimsave\\s*\\(|\\.savefig\\s*\\(|\\bjson\\.dump\\s*\\(|\\bcsv\\.(?:writer|DictWriter)\\s*\\(|\\.write_(?:text|bytes)\\s*\\(|\\bshutil\\.(?:copy|copyfile|copy2|move|copytree)\\s*\\(|\\btempfile\\.(?:NamedTemporaryFile|mkstemp|mkdtemp|TemporaryDirectory)\\s*\\(",
+      "group": 0,
+      "points": 4,
+      "sign": -1,
+      "dataType": "file",
+      "tags": [
+        "writes"
+      ],
+      "unless": "[\"'\\x60]#[0-9a-fA-F]{6}[\"'\\x60]"
+    },
+    {
+      "name": "py-obj-save",
+      "category": "write",
+      "extensions": [
+        ".py",
+        ".ipynb"
+      ],
+      "points": 4,
+      "sign": -1,
+      "dataType": "file",
+      "tags": [
+        "writes"
+      ],
+      "engine": "treesitter",
+      "query": "((call function: (attribute attribute: (identifier) @name)) @call (#match? @name \"^(?:save)$\"))",
+      "check": "has-args"
+    },
+    {
+      "name": "js-fs-write",
+      "category": "write",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "comments": "slash",
+      "pattern": "\\b(?:writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|copyFile|copyFileSync|mkdtemp|mkdtempSync)\\s*\\(|\\bfs(?:\\.promises)?\\.(?:rename|renameSync|cp|cpSync)\\s*\\(|\\bBun\\.write\\s*\\(|\\bDeno\\.write(?:Text)?File\\s*\\(|\\bXLSX\\.writeFile\\s*\\(|\\.toFile\\s*\\(",
+      "group": 0,
+      "points": 4,
+      "sign": -1,
+      "dataType": "file",
+      "tags": [
+        "writes"
+      ]
+    },
+    {
+      "name": "js-page-write",
+      "category": "write",
+      "extensions": [
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".mts",
+        ".cts"
+      ],
+      "engine": "treesitter",
+      "query": "((call_expression function: (member_expression property: (property_identifier) @name) arguments: (arguments (object [(pair key: (property_identifier) @key) (shorthand_property_identifier) @key]))) @call (#match? @name \"^(?:screenshot|pdf)$\") (#eq? @key \"path\"))",
+      "points": 4,
+      "sign": -1,
+      "dataType": "file",
+      "tags": [
+        "writes"
+      ]
+    }
+  ]
+}

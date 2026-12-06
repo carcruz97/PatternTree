@@ -1,0 +1,65 @@
+{
+  "concurrency": 8,
+  "extractors": [
+    {
+      "name": "url",
+      "extensions": [
+        ".py",
+        ".ts",
+        ".js",
+        ".txt",
+        ".md",
+        ".json",
+        ".dockerfile"
+      ],
+      "exactNames": [
+        "Dockerfile"
+      ],
+      "pattern": "https?://[^\\s\"'<>`\\]\\)\\}\\,]+",
+      "group": 0,
+      "trim": ".;:!?",
+      "verifier": "http",
+      "classes": [
+        {
+          "name": "local",
+          "pattern": "(?i)^https?://(?:[^/@?#]*@)?(?:localhost|[a-z0-9-]+\\.localhost|[a-z0-9-]+\\.local|[a-z0-9-]+\\.internal|0\\.0\\.0\\.0|127(?:\\.\\d{1,3}){3}|10(?:\\.\\d{1,3}){3}|192\\.168(?:\\.\\d{1,3}){2}|172\\.(?:1[6-9]|2\\d|3[01])(?:\\.\\d{1,3}){2}|\\[::1\\]?|[a-z0-9_-]+)(?::\\d+)?(?:[/?#]|$)",
+          "verifier": ""
+        },
+        {
+          "name": "own",
+          "pattern": "(?i)^https?://(?:[^/@?#]*@)?(?:[a-z0-9-]+\\.)*(?:make\\.com|integromat\\.com|tableau\\.com|powerbi\\.com|airtable\\.com|appsheet\\.com|notion\\.so|notion\\.site|notion\\.com|trello\\.com|datastudio\\.google\\.com|lookerstudio\\.google\\.com|looker\\.com|vercel\\.app|vercel\\.com|netlify\\.app|netlify\\.com)(?::\\d+)?(?:[/?#]|$)"
+        },
+        {
+          "name": "external"
+        }
+      ]
+    }
+  ],
+  "verifiers": {
+    "http": {
+      "timeoutSeconds": 8,
+      "userAgent": "urlscan/1.0",
+      "statuses": {
+        "byClass": {
+          "2": "online",
+          "3": "redirects",
+          "5": "server error"
+        },
+        "byCode": {
+          "401": "needs permission",
+          "403": "needs permission",
+          "407": "needs permission",
+          "404": "offline",
+          "410": "offline",
+          "429": "rate limited (429)"
+        },
+        "default": "unknown"
+      },
+      "errors": {
+        "timeout": "timed out",
+        "noResponse": "no response",
+        "invalid": "invalid URL"
+      }
+    }
+  }
+}
