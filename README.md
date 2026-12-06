@@ -1,6 +1,6 @@
 # PatternTree
 
-**PatternTree lee el código de tu Actor de Apify y te dice, con una nota de 0 a 8 (un punto de nota por cada uno de los 8 criterios), qué tan liviano y prolijo está.** 8 es la máxima calidad de software; 0 es la más baja.
+**PatternTree lee el código de tu Actor de Apify y te dice, con un puntaje de 0 a 8 (un punto por cada uno de los 8 criterios), qué tan liviano y prolijo está.** 8 es la máxima calidad de software; 0 es la más baja.
 
 No ejecuta tu código ni lo modifica: solo lo lee.
 
@@ -11,10 +11,10 @@ No ejecuta tu código ni lo modifica: solo lo lee.
 1. [Empezá acá: 3 pasos](#1-empezá-acá-3-pasos)
 2. [Glosario: las palabras que vas a ver](#2-glosario-las-palabras-que-vas-a-ver)
 3. [Qué parte del repo se juzga](#3-qué-parte-del-repo-se-juzga)
-4. [Cómo se calcula la nota, paso a paso](#4-cómo-se-calcula-la-nota-paso-a-paso)
+4. [Cómo se calcula el puntaje, paso a paso](#4-cómo-se-calcula-el-puntaje-paso-a-paso)
 5. [Los 8 criterios, uno por uno](#5-los-8-criterios-uno-por-uno)
 6. [Cómo leer el reporte](#6-cómo-leer-el-reporte)
-7. [Mi nota es baja: ¿qué arreglo primero?](#7-mi-nota-es-baja-qué-arreglo-primero)
+7. [Mi puntaje es bajo: ¿qué arreglo primero?](#7-mi-puntaje-es-bajo-qué-arreglo-primero)
 8. [Preguntas frecuentes](#8-preguntas-frecuentes)
 9. [SDK, ApifyClient y endpoint propio](#9-sdk-apifyclient-y-endpoint-propio)
 10. [Para quien mantiene la herramienta](#10-para-quien-mantiene-la-herramienta)
@@ -41,7 +41,7 @@ patterntree -rubric mi-proyecto            # en vez de imprimir, guarda los repo
 
 Si no escribís la carpeta, analiza donde estás parado.
 
-**Paso 3. Mirá la nota.** Buscá la sección `GRADE`: ahí está la nota y una línea por criterio (C1 a C8). Si querés entender cada criterio, seguí en la [sección 5](#5-los-8-criterios-uno-por-uno).
+**Paso 3. Mirá el puntaje.** Buscá la sección `GRADE`: ahí está el puntaje y una línea por criterio (C1 a C8). Si querés entender cada criterio, seguí en la [sección 5](#5-los-8-criterios-uno-por-uno).
 
 ### ¿Qué archivos escribe `-rubric`?
 
@@ -50,7 +50,7 @@ Escribe dentro de la carpeta `salida/` (o la que pongas con `-rubric=carpeta`; s
 | Archivo | Para qué sirve |
 |---|---|
 | `reporte.txt` y `reporte_detalles.txt` | Los dos reportes del paso 2 |
-| `rubrica/00_resumen.csv` | Una fila por criterio con lo que cuesta (0, 0.5 o 1), y la fila TOTAL con los puntos perdidos y la nota |
+| `rubrica/00_resumen.csv` | Una fila por criterio con lo que cuesta (0, 0.5 o 1), y la fila TOTAL con los puntos perdidos y el puntaje |
 | `rubrica/C1_….csv` … `C8_….csv` | Un CSV por criterio: la regla, lo permitido, lo prohibido, lo que se encontró y el resultado |
 
 ### ¿Qué significa el código de salida?
@@ -85,7 +85,7 @@ Sirve para frenar un CI o un pre-commit automáticamente.
 
 ### Los 4 resultados posibles
 
-| Estado | Qué quiere decir | Resta de la nota |
+| Estado | Qué quiere decir | Resta del puntaje |
 |---|---|---|
 | ✅ **PASS** | Cumple | nada |
 | ➖ **NA** | No corresponde (por ejemplo, tu Actor no carga ningún modelo) | nada |
@@ -116,7 +116,7 @@ Reglas simples:
 
 ---
 
-## 4. Cómo se calcula la nota
+## 4. Cómo se calcula el puntaje
 
 Empezás con **8** y vas restando según el estado de cada criterio (tabla de la [sección 2](#los-4-resultados-posibles)). Si lo que se resta en total tiene medio punto suelto, se redondea hacia arriba (cuenta como uno entero).
 
@@ -124,19 +124,19 @@ Empezás con **8** y vas restando según el estado de cada criterio (tabla de la
 
 > Se resta 0,5 + 1 = 1,5 → se redondea a 2 → 8 − 2 = **6** (2 puntos perdidos)
 
-**Los puntos perdidos son siempre `8 − nota`**: una nota de 7 perdió 1 punto, una de 6 perdió 2, una de 3 perdió 5. El reporte los muestra al lado de la nota (`Grade 6 of 8 · 2 points lost`) y, en cada criterio, lo que cuesta: `0`, `0.5` (MANUAL) o `1` (FAIL).
+**Los puntos perdidos son siempre `8 − puntaje`**: un puntaje de 7 perdió 1 punto, uno de 6 perdió 2, uno de 3 perdió 5. El reporte los muestra al lado del puntaje (`Grade 6 of 8 · 2 points lost`) y, en cada criterio, lo que cuesta: `0`, `0.5` (MANUAL) o `1` (FAIL).
 
 Tres cosas para tener en cuenta:
 
 - **Un solo MANUAL ya baja de 8 a 7.** Para un 8 perfecto hay que dejar todo en PASS o NA, incluso lo que la herramienta no puede comprobar sola.
-- **Regla de corte:** si **C1 es FAIL**, la nota no puede pasar de **3**, aunque todo lo demás esté perfecto. Un main inflado pesa más que cualquier otro defecto.
+- **Regla de corte:** si **C1 es FAIL**, el puntaje no puede pasar de **3**, aunque todo lo demás esté perfecto. Un main inflado pesa más que cualquier otro defecto.
 - **Cada MANUAL es una tarea para una persona**: mirá la línea que marca el reporte y decidí si es un problema real. Si lo es, arreglalo; si no, podés explicarlo en la entrega.
 
 **Otro ejemplo, antes y después de corregir un Actor:**
 
-| Versión | Qué pasó | Costo | Nota | Puntos perdidos |
+| Versión | Qué pasó | Costo | Puntaje | Puntos perdidos |
 |---|---|---|---|---|
-| Original | C1 ❌, C3 ❌, C4 🔎, C5 🔎 | 1 + 1 + 0,5 + 0,5 = 3 → daría 5 | **3** (C1 en FAIL la limita a 3) | **5** |
+| Original | C1 ❌, C3 ❌, C4 🔎, C5 🔎 | 1 + 1 + 0,5 + 0,5 = 3 → daría 5 | **3** (C1 en FAIL lo limita a 3) | **5** |
 | Corregida (scripts delgados, sin bucles anidados, ruta del modelo anclada) | todo ✅ | 0 | **8** | **0** |
 
 ---
@@ -474,7 +474,7 @@ El reporte tiene secciones en este orden. Para empezar alcanza con las tres prim
 |---|---|
 | **SUMMARY** | Un resumen de una pantalla: cuántos archivos, qué se encontró, la fila `Grade` |
 | **ATTENTION** | Lo que hay que mirar, ordenado: `Defect` (defecto crítico), `Risk` (riesgo), `Suggestion` (a revisar a mano) |
-| **GRADE** | La nota, los puntos perdidos (`8 − nota`) y el estado y el costo (0, 0.5 o 1) de cada criterio C1–C8 |
+| **GRADE** | El puntaje, los puntos perdidos (`8 − puntaje`) y el estado y el costo (0, 0.5 o 1) de cada criterio C1–C8 |
 | **LEVELS** | Niveles cualitativos de datos hardcodeados |
 | **CRITERIA** | El detalle de cada subrequisito R1.1 a R4.5, con los umbrales que se usaron |
 | **STACK** | Qué herramientas detectó (Streamlit, FastAPI, Make…) y el control de endpoint |
@@ -486,13 +486,13 @@ Los hallazgos vienen con **archivo y línea** (`src/main.py:42`). Sin `-details`
 
 ---
 
-## 7. Mi nota es baja: ¿qué arreglo primero?
+## 7. Mi puntaje es bajo: ¿qué arreglo primero?
 
-1. **C1 en FAIL**: primero, porque limita la nota a 3 aunque lo demás esté perfecto.
+1. **C1 en FAIL**: primero, porque limita el puntaje a 3 aunque lo demás esté perfecto.
 2. **Los ❌ FAIL** (restan un punto cada uno), en el orden C2, C3, C4, C5.
 3. **Los 🔎 MANUAL** (restan medio punto): decidí en cada uno si es un problema real.
 
-Cada criterio de la [sección 5](#5-los-8-criterios-uno-por-uno) termina con su **Cómo se arregla**. Después de cada arreglo, volvé a correr `patterntree` y mirá cuánto subió la nota.
+Cada criterio de la [sección 5](#5-los-8-criterios-uno-por-uno) termina con su **Cómo se arregla**. Después de cada arreglo, volvé a correr `patterntree` y mirá cuánto subió el puntaje.
 
 ---
 
@@ -564,7 +564,7 @@ Se embeben con `go:embed`: **hay que recompilar (`./build.sh`) después de edita
 
 | Archivo | Qué guarda |
 |---|---|
-| `rules/criteria.json` | Patrones de R1–R4, umbrales, la escala de la nota (`criteria.grade`: `scale`, `cap.whenC1Fail`, `criteria`) y la rúbrica en español (`criteria.rubric`) |
+| `rules/criteria.json` | Patrones de R1–R4, umbrales, la escala del puntaje (`criteria.grade`: `scale`, `cap.whenC1Fail`, `criteria`) y la rúbrica en español (`criteria.rubric`) |
 | `rules/stack.json` | La tabla de herramientas (38) y la lista `exclusive` de roles de endpoint |
 
 Tabla de reconocimiento del stack: `imports` (módulo importado), `urls` (regex sobre URLs ya extraídas), `files` (nombre base de archivo) y `text` (regex sobre líneas de `.md`, `.sh`, `.yml`, `Dockerfile`, etc.). Agregar una herramienta es agregar una entrada, sin tocar código. El patrón de Make distingue mayúsculas para no confundirlo con `make` de un Makefile.
@@ -590,7 +590,7 @@ El prefijo de cada archivo dice su capa:
 | `parse_` | Texto a árbol (tree-sitter) | `parse_tree.go`, `parse_docs.go` |
 | `code_` | Análisis de código | `code_imports.go`, `code_symbols.go`, `code_components.go`, `code_json.go`, `code_criteria.go` |
 | `rules` | Reglas JSON | `rules.go`, `rules_criteria.go`, `rules_stack.go`, `rubric_rules.go` |
-| `score_`, `grade` | Puntos, veredictos y nota | `score_data.go`, `score_criteria.go`, `score_stack.go`, `unit_scope.go`, `grade_scale.go`, `grade.go`, `grade_overeng.go` |
+| `score_`, `grade` | Puntos, veredictos y puntaje | `score_data.go`, `score_criteria.go`, `score_stack.go`, `unit_scope.go`, `grade_scale.go`, `grade.go`, `grade_overeng.go` |
 | `rubric` | CSV de `-rubric` | `rubric.go` |
 | `verify_` | Verificación de URLs | `verify_http.go` |
 | `report` | Informe | `report*.go` |
@@ -604,7 +604,7 @@ Convenciones: un archivo nuevo toma el prefijo de su capa; se divide solo si pas
 go mod tidy && go vet ./... && go test ./...
 ```
 
-`grade_scale_test.go` prueba el costo de cada estado, la nota (8 menos el costo redondeado hacia arriba), los puntos perdidos, el corte, la validación de las reglas y que `criteria.json` traiga la escala de 0 a 8 con los ocho criterios; `rubric_test.go` comprueba los ocho CSV.
+`grade_scale_test.go` prueba el costo de cada estado, el puntaje (8 menos el costo redondeado hacia arriba), los puntos perdidos, el corte, la validación de las reglas y que `criteria.json` traiga la escala de 0 a 8 con los ocho criterios; `rubric_test.go` comprueba los ocho CSV.
 
 ### Límites conocidos
 
