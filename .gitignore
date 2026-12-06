@@ -1,0 +1,6 @@
+# Binario compilado
+/patterntree
+
+# Artefactos de build y test de Go
+*.test
+*.out
